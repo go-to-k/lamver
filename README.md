@@ -31,6 +31,13 @@ Also this tool can support output results **as a CSV file.**
   brew install go-to-k/tap/lamver
   ```
 
+  lamver is now a Homebrew cask. If you installed it while it was a formula, switch once (`brew upgrade` may not do it for you):
+
+  ```bash
+  brew uninstall lamver
+  brew install --cask go-to-k/tap/lamver
+  ```
+
 - Linux, Darwin (macOS) and Windows
 
   ```bash

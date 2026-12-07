@@ -1,5 +1,12 @@
 # Changelog
 
+## [v0.24.2](https://github.com/go-to-k/lamver/compare/v0.24.1...v0.24.2) - 2026-12-07
+
+- ci: run releases in a protected environment and pin actions to SHAs by @go-to-k in https://github.com/go-to-k/lamver/pull/366
+- ci: mint the homebrew-tap token from a GitHub App by @go-to-k in https://github.com/go-to-k/lamver/pull/368
+- chore: rename deprecated goreleaser snapshot.name_template by @go-to-k in https://github.com/go-to-k/lamver/pull/369
+- chore: publish to Homebrew as a cask instead of a formula by @go-to-k in https://github.com/go-to-k/lamver/pull/370
+
 ## [v0.24.1](https://github.com/go-to-k/lamver/compare/v0.24.0...v0.24.1) - 2026-11-11
 
 - chore: build with Go 1.27.4 for security fixes by @go-to-k in https://github.com/go-to-k/lamver/pull/360

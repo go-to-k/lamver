@@ -6,7 +6,7 @@ RESET=\033[0m
 # instead of whatever is on PATH. `go run` caches the build after the first run.
 GOLANGCI_LINT := go run github.com/golangci/golangci-lint/v2/cmd/golangci-lint@$(shell cat .golangci-version)
 
-.PHONY: test_diff test test_view lint lint_diff mockgen deadcode shadow cognit run build install clean testgen testgen_clean testgen_help
+.PHONY: test_diff test test_view lint lint_diff agents_check mockgen deadcode shadow cognit run build install clean testgen testgen_clean testgen_help
 
 COLORIZE_PASS = sed "s/^\([- ]*\)\(PASS\)/\1$$(printf "$(GREEN)")\2$$(printf "$(RESET)")/g"
 COLORIZE_FAIL = sed "s/^\([- ]*\)\(FAIL\)/\1$$(printf "$(RED)")\2$$(printf "$(RESET)")/g"
@@ -40,6 +40,18 @@ lint:
 	$(GOLANGCI_LINT) run
 lint_diff:
 	$(GOLANGCI_LINT) run $$(echo $(DIFF_FILE))
+# Claude Code and Codex share one instruction file: AGENTS.md, which CLAUDE.md imports.
+# Fail if that drifts, or if either agent gets tracked configuration the other lacks:
+# nothing under any .claude/, .codex/ or .agents/ directory is tracked until both sides are added.
+agents_check:
+	@grep -q '[^[:space:]]' AGENTS.md || { echo "$(RED)AGENTS.md is missing or empty$(RESET)"; exit 1; }
+	@test "$$(cat CLAUDE.md)" = "@AGENTS.md" || { echo "$(RED)CLAUDE.md must contain only @AGENTS.md: AGENTS.md is the shared instruction file$(RESET)"; exit 1; }
+	@extra=$$(git ls-files) || { echo "$(RED)git ls-files failed$(RESET)"; exit 1; }; \
+	extra=$$(printf '%s\n' "$$extra" | grep -E '(^|/)\.(claude|codex|agents)/' || true); \
+	if [ -n "$$extra" ]; then \
+		echo "$(RED)tracked agent config (add the counterpart for the other agent, then update this check):$(RESET)"; \
+		echo "$$extra"; exit 1; \
+	fi
 mockgen:
 	go generate ./...
 deadcode:

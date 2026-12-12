@@ -1,5 +1,9 @@
 # Changelog
 
+## [v0.24.3](https://github.com/go-to-k/lamver/compare/v0.24.2...v0.24.3) - 2026-12-12
+
+- chore: add AGENTS.md shared by Claude Code and Codex by @go-to-k in https://github.com/go-to-k/lamver/pull/375
+
 ## [v0.24.2](https://github.com/go-to-k/lamver/compare/v0.24.1...v0.24.2) - 2026-12-07
 
 - ci: run releases in a protected environment and pin actions to SHAs by @go-to-k in https://github.com/go-to-k/lamver/pull/366

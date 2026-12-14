@@ -1,5 +1,12 @@
 # Changelog
 
+## [v0.24.3](https://github.com/go-to-k/lamver/compare/v0.24.2...v0.24.3) - 2026-12-14
+
+- chore: add AGENTS.md shared by Claude Code and Codex by @go-to-k in https://github.com/go-to-k/lamver/pull/375
+- ci: scope the workflow token to what each job needs by @go-to-k in https://github.com/go-to-k/lamver/pull/377
+- ci: lint workflows with zizmor for persisted credentials and broad permissions by @go-to-k in https://github.com/go-to-k/lamver/pull/378
+- ci: run zizmor only when a workflow, composite action or zizmor config changes by @go-to-k in https://github.com/go-to-k/lamver/pull/379
+
 ## [v0.24.2](https://github.com/go-to-k/lamver/compare/v0.24.1...v0.24.2) - 2026-12-07
 
 - ci: run releases in a protected environment and pin actions to SHAs by @go-to-k in https://github.com/go-to-k/lamver/pull/366
